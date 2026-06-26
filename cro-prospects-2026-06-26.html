@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRO Weekly Prospect Pack · 26 Juni 2026 · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#b102a6; --primary-light:#d040cb;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF; --off-white:#F8F7F5;
+    --gray:#E4E3E0; --gray-text:#5b5b62; --gray-light:#F2F1EE;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 14%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--off-white);background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 30%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(20px,3.5vw,28px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--gray-text);font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .delta{font-size:13px;font-weight:600;margin-top:2px;color:var(--good);}
+
+  /* Prospect cards */
+  .pcard{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;}
+  .pcard.hot{border-left:4px solid var(--good);}
+  .pcard.warm{border-left:4px solid var(--warn);}
+  .pcard.flag{border-left:4px solid var(--bad);}
+  .ph{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+  .ph-info{flex:1;}
+  .ph .nm{font-weight:700;font-size:15px;color:var(--ink);}
+  .ph .rl{font-size:13px;color:var(--gray-text);margin-top:1px;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);white-space:nowrap;flex-shrink:0;}
+  .t-hot{background:#e7f6ee;color:var(--good);}
+  .t-warm{background:#fdf1de;color:var(--warn);}
+  .t-flag{background:#fdecec;color:var(--bad);}
+  .t-grey{background:var(--gray-light);color:var(--gray-text);}
+  .t-blue{background:#e6f0fc;color:#1E6FE0;}
+  .signal{font-size:13px;color:var(--gray-text);margin-bottom:10px;padding:8px 10px;background:var(--gray-light);border-radius:8px;}
+  .signal strong{color:var(--ink);}
+
+  /* Score + meta row */
+  .meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;}
+  .meta-chip{font-size:11px;font-weight:600;padding:2px 9px;border-radius:var(--pill);background:var(--gray-light);color:var(--gray-text);}
+  .fit-score{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);}
+  .fit-high{background:#e7f6ee;color:var(--good);}
+  .fit-mid{background:#fdf1de;color:var(--warn);}
+  .fit-low{background:#fdecec;color:var(--bad);}
+
+  /* DM block */
+  .dm-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin-bottom:6px;}
+  .dm{font-size:13px;line-height:1.7;background:var(--gray-light);border-radius:10px;padding:12px 14px;color:var(--ink);white-space:pre-line;}
+  .dm-note{font-size:11px;color:var(--gray-text);margin-top:6px;font-style:italic;}
+
+  /* Full sequence accordion */
+  details{margin-top:12px;}
+  summary{font-size:12px;font-weight:700;color:var(--primary);cursor:pointer;letter-spacing:.04em;text-transform:uppercase;padding:4px 0;list-style:none;}
+  summary::-webkit-details-marker{display:none;}
+  summary::before{content:"+ ";font-size:14px;}
+  details[open] summary::before{content:"- ";}
+  .seq{margin-top:10px;display:flex;flex-direction:column;gap:10px;}
+  .seq-msg{border-left:3px solid var(--primary);padding:8px 12px;background:#fff;border-radius:0 8px 8px 0;}
+  .seq-msg .msg-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);margin-bottom:4px;}
+  .seq-msg .msg-body{font-size:13px;line-height:1.7;color:var(--ink);white-space:pre-line;}
+  .seq-msg .msg-timing{font-size:11px;color:var(--gray-text);margin-top:4px;font-style:italic;}
+
+  /* LinkedIn link */
+  .li-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--primary);text-decoration:none;margin-top:8px;}
+  .li-link:hover{text-decoration:underline;}
+
+  .note{background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb,var(--primary) 26%, var(--ink)) 100%);color:#fff;border-radius:var(--r-md);padding:20px 24px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.16);line-height:1.7;}
+  .note b{color:var(--primary-light);}
+
+  .flag-banner{background:#fdecec;border:1px solid #f5c6c6;border-radius:var(--r-md);padding:10px 14px;font-size:13px;color:var(--bad);margin-bottom:10px;font-weight:600;}
+
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-text);font-size:13px;}
+  footer b{color:var(--ink);}
+
+  @media(max-width:640px){.grid3,.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- HEADER -->
+  <div class="ohead">
+    <div class="k">CRO · Weekly prospect pack</div>
+    <h1><span class="count" data-to="10">0</span> gevonden. <span class="count" data-to="3">0</span> hot.</h1>
+    <div class="d">Gezocht op: teamleider/manager schuldhulpverlening · Nederland · DMs klaar, niets verstuurd</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="grid3">
+    <div class="stat">
+      <div class="l">Prospects</div>
+      <div class="n"><span class="count" data-to="10">0</span></div>
+      <div class="delta">Gekwalificeerd op ICP</div>
+    </div>
+    <div class="stat">
+      <div class="l">Hot (9+/10)</div>
+      <div class="n" style="color:var(--good)"><span class="count" data-to="3">0</span></div>
+      <div class="delta">Sterk signaal</div>
+    </div>
+    <div class="stat">
+      <div class="l">DMs klaar</div>
+      <div class="n"><span class="count" data-to="10">0</span></div>
+      <div class="delta">Wachten op jouw akkoord</div>
+    </div>
+  </div>
+
+  <!-- PROSPECTS -->
+  <div class="sec">De prospects · hoogste fit eerst</div>
+
+  <!-- 1. ERKAN BOUMA - HOT 9/10 -->
+  <div class="pcard hot">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Erkan Bouma</div>
+        <div class="rl">Manager Schuldhulpverlening</div>
+      </div>
+      <span class="tagi t-hot">hot</span>
+    </div>
+    <div class="meta-row">
+      <span class="fit-score fit-high">Fit 9/10</span>
+      <span class="meta-chip">Manager</span>
+      <span class="meta-chip">Coaching + verandering</span>
+      <span class="meta-chip">Analytisch</span>
+    </div>
+    <div class="signal"><strong>Signaal:</strong> Beschrijft zichzelf als gedreven door "coaching en verandering" met analytische vaardigheden. Zeldzame combinatie in de SHV. Hoog verlangen naar impact, precies wat de OMG-methodiek aanspreekt.</div>
+    <div class="dm-label">Verbindingsverzoek · max 300 tekens</div>
+    <div class="dm">Hoi Erkan, jouw combinatie van coaching, verandering en analytisch denken in de SHV trekt mijn aandacht. Ik doe ervaringsgericht werk in het sociaal domein en zie raakvlakken. Leuk om te connecten.</div>
+    <a class="li-link" href="https://nl.linkedin.com/in/erkan-bouma-88a53411/nl" target="_blank">Profiel bekijken op LinkedIn</a>
+    <details>
+      <summary>Volledige 5-bericht sequentie bekijken</summary>
+      <div class="seq">
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 1 · Verbindingsverzoek</div>
+          <div class="msg-body">Hoi Erkan, jouw combinatie van coaching, verandering en analytisch denken in de SHV trekt mijn aandacht. Ik doe ervaringsgericht werk in het sociaal domein en zie raakvlakken. Leuk om te connecten.</div>
+          <div class="msg-timing">Bij verzoek sturen</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 2 · Icebreaker (na acceptatie)</div>
+          <div class="msg-body">Hoi Erkan, dank voor de connectie.
+
+Je noemt coaching en verandering als drijfveer. Dat spreekt me aan, want dat is precies waar ik tegenaan loop in het sociaal domein.
+
+Wat is voor jou de grootste hindernis als het gaat om echte gedragsverandering bij cliënten?</div>
+          <div class="msg-timing">Sturen na acceptatie, niet later dan 48 uur</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 3 · Waarde toevoegen (geen reactie na 2-3 dagen)</div>
+          <div class="msg-body">Hoi Erkan, ik schreef gisteren over waarom informatie-overdracht niet werkt bij schulden. Misschien herkenbaar vanuit jouw praktijk.
+
+Experimenteer jij al met een andere aanpak bij jullie team, of zit je nog in de verkennende fase?</div>
+          <div class="msg-timing">2 tot 3 dagen na bericht 2, alleen bij geen reactie</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 4 · De pivot (geen reactie na 3-4 dagen)</div>
+          <div class="msg-body">Hoi Erkan, andere insteek.
+
+Werk jij meer met de uitvoering of richt je je als manager ook op beleid en inkooptrajecten? Ben benieuwd hoe dat bij jou verdeeld zit.</div>
+          <div class="msg-timing">3 tot 4 dagen na bericht 3, volledig andere invalshoek</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 5 · Warme afsluiting (geen reactie na 5-7 dagen)</div>
+          <div class="msg-body">Hoi Erkan, ik laat het hierbij.
+
+Als je ooit nieuwsgierig bent naar ervaringsgericht werken bij schulden, dan weet je me te vinden.
+
+Goede zomer verder.</div>
+          <div class="msg-timing">5 tot 7 dagen na bericht 4</div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 2. SUSAN VAN GORKOM - HOT 8/10 -->
+  <div class="pcard hot">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Susan van Gorkom</div>
+        <div class="rl">Manager Schuldhulpverlening en Bbz</div>
+      </div>
+      <span class="tagi t-hot">hot</span>
+    </div>
+    <div class="meta-row">
+      <span class="fit-score fit-high">Fit 8/10</span>
+      <span class="meta-chip">Manager</span>
+      <span class="meta-chip">Inclusie-gedreven</span>
+      <span class="meta-chip">SHV + Bbz</span>
+    </div>
+    <div class="signal"><strong>Signaal:</strong> "Gedreven teamleider met ambitie om inclusieve samenleving te bevorderen" gecombineerd met zowel SHV als Bbz. Breed mandaat = meer beslissingsruimte. Waardeprofiel sluit sterk aan op OMG-methodiek.</div>
+    <div class="dm-label">Verbindingsverzoek · max 300 tekens</div>
+    <div class="dm">Hoi Susan, jouw focus op inclusie in combinatie met schuldhulpverlening en Bbz spreekt me aan. Ik werk aan ervaringsgerichte financiële educatie voor het sociaal domein. Leuk om te connecten en van gedachten te wisselen.</div>
+    <a class="li-link" href="https://nl.linkedin.com/in/susan-van-gorkom-6b57685" target="_blank">Profiel bekijken op LinkedIn</a>
+    <details>
+      <summary>Volledige 5-bericht sequentie bekijken</summary>
+      <div class="seq">
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 1 · Verbindingsverzoek</div>
+          <div class="msg-body">Hoi Susan, jouw focus op inclusie in combinatie met schuldhulpverlening en Bbz spreekt me aan. Ik werk aan ervaringsgerichte financiële educatie voor het sociaal domein. Leuk om te connecten en van gedachten te wisselen.</div>
+          <div class="msg-timing">Bij verzoek sturen</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 2 · Icebreaker</div>
+          <div class="msg-body">Hoi Susan, dank voor de connectie.
+
+Bbz en schuldhulpverlening in één rol, dat is een brede opdracht. Ik ben benieuwd: waar merk jij het meeste verschil in hoe mensen binnenkomen bij SHV versus Bbz?</div>
+          <div class="msg-timing">Sturen na acceptatie</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 3 · Waarde toevoegen</div>
+          <div class="msg-body">Hoi Susan, ik las iets over hoe het aanbod voor zelfstandigen met schulden eigenlijk nauwelijks aansluit op hun specifieke psychologie van ondernemen.
+
+Herken jij dat ook vanuit jullie Bbz-trajecten?</div>
+          <div class="msg-timing">2 tot 3 dagen na bericht 2, geen reactie</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 4 · De pivot</div>
+          <div class="msg-body">Hoi Susan, kort.
+
+Werkt jullie SHV-team ook samen met wijkteams of sociale buurtteams, of is het meer gescheiden?</div>
+          <div class="msg-timing">3 tot 4 dagen na bericht 3</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 5 · Warme afsluiting</div>
+          <div class="msg-body">Hoi Susan, ik laat het hierbij.
+
+Mocht je ooit meer willen weten over ervaringsgericht werken bij schulden, dan ben ik er.
+
+Succes met alles.</div>
+          <div class="msg-timing">5 tot 7 dagen na bericht 4</div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 3. VINCENT VAN VLIET - HOT 8/10 -->
+  <div class="pcard hot">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Vincent van Vliet</div>
+        <div class="rl">Teamleider Schuldhulpverlening · Stichting IDO · Lelystad</div>
+      </div>
+      <span class="tagi t-hot">hot</span>
+    </div>
+    <div class="meta-row">
+      <span class="fit-score fit-high">Fit 8/10</span>
+      <span class="meta-chip">Non-profit / Stichting</span>
+      <span class="meta-chip">500+ connecties</span>
+      <span class="meta-chip">Teamleider</span>
+    </div>
+    <div class="signal"><strong>Signaal:</strong> Stichting IDO is een door gemeente gefinancierde non-profit, exact de doelgroep. 500+ connecties = actief op LinkedIn, hogere kans op reactie. Lelystad = middelgrote gemeente, realistisch licentiebudget.</div>
+    <div class="dm-label">Verbindingsverzoek · max 300 tekens</div>
+    <div class="dm">Hoi Vincent, Stichting IDO ken ik als organisatie die dicht op de cliënt zit. Ik doe ervaringsgericht werk in het sociaal domein en ben benieuwd naar jouw perspectief als teamleider. Leuk om te connecten.</div>
+    <a class="li-link" href="https://nl.linkedin.com/in/vincent-van-vliet-3b9a5b16" target="_blank">Profiel bekijken op LinkedIn</a>
+    <details>
+      <summary>Volledige 5-bericht sequentie bekijken</summary>
+      <div class="seq">
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 1 · Verbindingsverzoek</div>
+          <div class="msg-body">Hoi Vincent, Stichting IDO ken ik als organisatie die dicht op de cliënt zit. Ik doe ervaringsgericht werk in het sociaal domein en ben benieuwd naar jouw perspectief als teamleider. Leuk om te connecten.</div>
+          <div class="msg-timing">Bij verzoek sturen</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 2 · Icebreaker</div>
+          <div class="msg-body">Hoi Vincent, dank voor de connectie.
+
+Ik ben nieuwsgierig: werkt Stichting IDO alleen met schuldhulpverlening of ook met preventie? Ik vraag het omdat de aanpak verschilt zodra mensen al diep in de schulden zitten.</div>
+          <div class="msg-timing">Sturen na acceptatie</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 3 · Waarde toevoegen</div>
+          <div class="msg-body">Hoi Vincent, ik schreef recent over het verschil tussen informatieoverdracht en ervaringsgericht werken bij schulden. Veel organisaties worstelen daarmee.
+
+Hoe kijken jullie daartegen aan bij IDO?</div>
+          <div class="msg-timing">2 tot 3 dagen na bericht 2</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 4 · De pivot</div>
+          <div class="msg-body">Hoi Vincent, andere vraag.
+
+Worden jullie trajecten volledig gefinancierd door de gemeente Lelystad, of hebben jullie ook andere opdrachtgevers?</div>
+          <div class="msg-timing">3 tot 4 dagen na bericht 3</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 5 · Warme afsluiting</div>
+          <div class="msg-body">Hoi Vincent, ik laat het hierbij.
+
+Als er ooit een moment is dat je meer wilt weten over ervaringsgericht werken, dan weet je me te vinden.
+
+Groeten uit het sociaal domein.</div>
+          <div class="msg-timing">5 tot 7 dagen na bericht 4</div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 4. ANOESCA OOSTING - WARM 8/10 -->
+  <div class="pcard warm">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Anoesca Oosting</div>
+        <div class="rl">Manager Schuldhulpverlening · Volkskredietbank Noord-Oost Groningen</div>
+      </div>
+      <span class="tagi t-warm">warm</span>
+    </div>
+    <div class="meta-row">
+      <span class="fit-score fit-high">Fit 8/10</span>
+      <span class="meta-chip">Manager</span>
+      <span class="meta-chip">500+ connecties</span>
+      <span class="meta-chip">Kredietbank</span>
+    </div>
+    <div class="signal"><strong>Signaal:</strong> Volkskredietbank = publieke kredietinstelling, doorgaans stevige budgetten en langlopende contracten. Manager niveau. 500+ connecties = actief profiel. Groningen = nieuwe regio voor OMG Games.</div>
+    <div class="dm-label">Verbindingsverzoek · max 300 tekens</div>
+    <div class="dm">Hoi Anoesca, de VKB is een interessante organisatie om vanuit te werken in het schuldhulpverleningslandschap. Ik doe ervaringsgericht werk in het sociaal domein en ben benieuwd naar jouw kijk. Leuk om te connecten.</div>
+    <a class="li-link" href="https://nl.linkedin.com/in/anoesca-oosting-50b24017a" target="_blank">Profiel bekijken op LinkedIn</a>
+    <details>
+      <summary>Volledige 5-bericht sequentie bekijken</summary>
+      <div class="seq">
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 1 · Verbindingsverzoek</div>
+          <div class="msg-body">Hoi Anoesca, de VKB is een interessante organisatie om vanuit te werken in het schuldhulpverleningslandschap. Ik doe ervaringsgericht werk in het sociaal domein en ben benieuwd naar jouw kijk. Leuk om te connecten.</div>
+          <div class="msg-timing">Bij verzoek sturen</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 2 · Icebreaker</div>
+          <div class="msg-body">Hoi Anoesca, dank voor de connectie.
+
+Een kredietbank heeft een andere positie dan een gemeentelijke SHV-afdeling, zowel in mandaat als in hoe cliënten binnenkomen.
+
+Hoe merk jij dat verschil in de praktijk?</div>
+          <div class="msg-timing">Sturen na acceptatie</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 3 · Waarde toevoegen</div>
+          <div class="msg-body">Hoi Anoesca, ik ben bezig met een stuk over hoe het wantrouwen van cliënten richting schuldhulporganisaties het instapmoment beïnvloedt.
+
+Herken jij dat bij VKB, of heeft een kredietbank een andere reputatie bij mensen?</div>
+          <div class="msg-timing">2 tot 3 dagen na bericht 2</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 4 · De pivot</div>
+          <div class="msg-body">Hoi Anoesca, andere hoek.
+
+Doet VKB Noord-Oost Groningen ook aan preventie of ligt de focus volledig op mensen die al in de problemen zitten?</div>
+          <div class="msg-timing">3 tot 4 dagen na bericht 3</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 5 · Warme afsluiting</div>
+          <div class="msg-body">Hoi Anoesca, ik laat het hierbij.
+
+Mocht je ooit nieuwsgierig zijn naar ervaringsgericht werken bij schulden, dan ben ik er.
+
+Groeten.</div>
+          <div class="msg-timing">5 tot 7 dagen na bericht 4</div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 5. ELLEN RADSTAKE - WARM 8/10 -->
+  <div class="pcard warm">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Ellen Radstake</div>
+        <div class="rl">Teamleider Schuldhulpverlening · Gemeente Utrecht</div>
+      </div>
+      <span class="tagi t-warm">warm</span>
+    </div>
+    <div class="meta-row">
+      <span class="fit-score fit-high">Fit 8/10</span>
+      <span class="meta-chip">Gemeente Utrecht</span>
+      <span class="meta-chip">500+ connecties</span>
+      <span class="meta-chip">Tilburg University</span>
+    </div>
+    <div class="signal"><strong>Signaal:</strong> Gemeente Utrecht = grote gemeente, significant budget. 500+ connecties = actief netwerker. Opleiding Tilburg University suggereert analytische achtergrond. Let op: Bertil Noortman zit bij dezelfde organisatie, benader niet beiden tegelijk.</div>
+    <div class="dm-label">Verbindingsverzoek · max 300 tekens</div>
+    <div class="dm">Hoi Ellen, Utrecht heeft een van de grotere schuldhulpverleningsteams van Nederland. Ik werk aan ervaringsgerichte methodes voor het sociaal domein en ben benieuwd hoe dat er bij een grote gemeente uitziet. Leuk om te connecten.</div>
+    <a class="li-link" href="https://nl.linkedin.com/in/ellenradstake" target="_blank">Profiel bekijken op LinkedIn</a>
+    <details>
+      <summary>Volledige 5-bericht sequentie bekijken</summary>
+      <div class="seq">
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 1 · Verbindingsverzoek</div>
+          <div class="msg-body">Hoi Ellen, Utrecht heeft een van de grotere schuldhulpverleningsteams van Nederland. Ik werk aan ervaringsgerichte methodes voor het sociaal domein en ben benieuwd hoe dat er bij een grote gemeente uitziet. Leuk om te connecten.</div>
+          <div class="msg-timing">Bij verzoek sturen</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 2 · Icebreaker</div>
+          <div class="msg-body">Hoi Ellen, dank voor de connectie.
+
+Grote gemeenten zoals Utrecht hebben de middelen om te experimenteren, maar ook de bureaucratie om het te vertragen.
+
+Hoe is dat bij jullie, is er ruimte voor nieuwe werkvormen in jouw team?</div>
+          <div class="msg-timing">Sturen na acceptatie</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 3 · Waarde toevoegen</div>
+          <div class="msg-body">Hoi Ellen, ik las over hoe Utrecht actief inzet op vroegsignalering bij schulden.
+
+Is dat ook iets wat jij vanuit jouw team oppakt, of zit vroegsignalering bij een apart loket?</div>
+          <div class="msg-timing">2 tot 3 dagen na bericht 2</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 4 · De pivot</div>
+          <div class="msg-body">Hoi Ellen, kort.
+
+Hoe houdt jouw team kennis en werkvormen actueel? Via intervisie, trainingen, of meer on-the-job?</div>
+          <div class="msg-timing">3 tot 4 dagen na bericht 3</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 5 · Warme afsluiting</div>
+          <div class="msg-body">Hoi Ellen, ik laat het hierbij.
+
+Als je ooit meer wilt weten over ervaringsgericht werken bij schulden, dan ben ik er.
+
+Succes met Utrecht.</div>
+          <div class="msg-timing">5 tot 7 dagen na bericht 4</div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 6. PAUL VAN WELZENIS - WARM 7/10 -->
+  <div class="pcard warm">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Paul van Welzenis</div>
+        <div class="rl">Teamleider Schuldhulpverlening · Gemeente Amstelveen en Aalsmeer</div>
+      </div>
+      <span class="tagi t-warm">warm</span>
+    </div>
+    <div class="meta-row">
+      <span class="fit-score fit-mid">Fit 7/10</span>
+      <span class="meta-chip">Twee gemeenten</span>
+      <span class="meta-chip">Teamleider</span>
+    </div>
+    <div class="signal"><strong>Signaal:</strong> Dual-gemeente rol (Amstelveen + Aalsmeer) wijst op een samenwerkingsverband. Dat is interessant: als de methodiek werkt voor een intergemeentelijke samenwerking, is de licentiewaarde hoger.</div>
+    <div class="dm-label">Verbindingsverzoek · max 300 tekens</div>
+    <div class="dm">Hoi Paul, teamleider voor zowel Amstelveen als Aalsmeer is een bijzondere combinatie. Ik werk aan ervaringsgericht werk in de schuldhulpverlening en ben benieuwd hoe zo'n intergemeentelijke samenwerking in de praktijk uitpakt. Leuk om te connecten.</div>
+    <a class="li-link" href="https://nl.linkedin.com/in/paul-van-welzenis-42b47697" target="_blank">Profiel bekijken op LinkedIn</a>
+    <details>
+      <summary>Volledige 5-bericht sequentie bekijken</summary>
+      <div class="seq">
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 1 · Verbindingsverzoek</div>
+          <div class="msg-body">Hoi Paul, teamleider voor zowel Amstelveen als Aalsmeer is een bijzondere combinatie. Ik werk aan ervaringsgericht werk in de schuldhulpverlening en ben benieuwd hoe zo'n intergemeentelijke samenwerking in de praktijk uitpakt. Leuk om te connecten.</div>
+          <div class="msg-timing">Bij verzoek sturen</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 2 · Icebreaker</div>
+          <div class="msg-body">Hoi Paul, dank voor de connectie.
+
+Twee gemeenten, twee culturen, maar waarschijnlijk overlappende uitdagingen.
+
+Zijn er grote verschillen in hoe cliënten bij Amstelveen versus Aalsmeer binnenkomen?</div>
+          <div class="msg-timing">Sturen na acceptatie</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 3 · Waarde toevoegen</div>
+          <div class="msg-body">Hoi Paul, ik denk na over hoe intergemeentelijke samenwerkingen omgaan met methodieken voor schuldhulpverlening. Wordt dat centraal besloten of heeft elke gemeente nog eigen ruimte?</div>
+          <div class="msg-timing">2 tot 3 dagen na bericht 2</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 4 · De pivot</div>
+          <div class="msg-body">Hoi Paul, andere hoek.
+
+Hebben jullie trainingsbudget voor je SHV-team, of gaat dat via een aparte inkoopstroom?</div>
+          <div class="msg-timing">3 tot 4 dagen na bericht 3</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 5 · Warme afsluiting</div>
+          <div class="msg-body">Hoi Paul, ik laat het hierbij.
+
+Mocht er ooit interesse zijn in ervaringsgericht werken voor jouw teams, dan ben ik er.
+
+Groeten.</div>
+          <div class="msg-timing">5 tot 7 dagen na bericht 4</div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 7. PETER BENARD - WARM 7/10 -->
+  <div class="pcard warm">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">mr. Peter J. Benard</div>
+        <div class="rl">Teamleider SHV + Projectleider loket toeslagenaffaire · Gemeente Zoetermeer</div>
+      </div>
+      <span class="tagi t-warm">warm</span>
+    </div>
+    <div class="meta-row">
+      <span class="fit-score fit-mid">Fit 7/10</span>
+      <span class="meta-chip">Juridische achtergrond</span>
+      <span class="meta-chip">Toeslagenaffaire</span>
+      <span class="meta-chip">Zoetermeer</span>
+    </div>
+    <div class="signal"><strong>Signaal:</strong> Betrokkenheid bij het loket toeslagenaffaire wijst op ervaring met complexe, emotioneel beladen schuldsituaties. Iemand die weet wat er echt speelt bij mensen. Juridische achtergrond (mr.) = analytisch, bewijs-minded.</div>
+    <div class="dm-label">Verbindingsverzoek · max 300 tekens</div>
+    <div class="dm">Hoi Peter, jouw betrokkenheid bij zowel schuldhulpverlening als het loket toeslagenaffaire trekt mijn aandacht. Dat zijn twee werelden die veel van een professional vragen. Ik doe ervaringsgericht werk in het sociaal domein. Leuk om te connecten.</div>
+    <a class="li-link" href="https://nl.linkedin.com/in/pbenard" target="_blank">Profiel bekijken op LinkedIn</a>
+    <details>
+      <summary>Volledige 5-bericht sequentie bekijken</summary>
+      <div class="seq">
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 1 · Verbindingsverzoek</div>
+          <div class="msg-body">Hoi Peter, jouw betrokkenheid bij zowel schuldhulpverlening als het loket toeslagenaffaire trekt mijn aandacht. Dat zijn twee werelden die veel van een professional vragen. Ik doe ervaringsgericht werk in het sociaal domein. Leuk om te connecten.</div>
+          <div class="msg-timing">Bij verzoek sturen</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 2 · Icebreaker</div>
+          <div class="msg-body">Hoi Peter, dank voor de connectie.
+
+De toeslagenaffaire heeft iets blootgelegd wat al langer speelde. De combinatie van systeem-wantrouwen en schulden maakt de hulpverlening extra complex.
+
+Hoe merk jij dat in de gesprekken met cliënten die via het loket binnenkomen?</div>
+          <div class="msg-timing">Sturen na acceptatie</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 3 · Waarde toevoegen</div>
+          <div class="msg-body">Hoi Peter, ik schreef over hoe wantrouwen richting de overheid de instap bij schuldhulpverlening vertraagt.
+
+Is dat iets wat jullie ook merken bij het loket, dat mensen te lang wachten voor ze aankloppen?</div>
+          <div class="msg-timing">2 tot 3 dagen na bericht 2</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 4 · De pivot</div>
+          <div class="msg-body">Hoi Peter, andere vraag.
+
+Werkt het loket toeslagenaffaire tijdelijk of wordt dat een structureel onderdeel van jullie aanpak in Zoetermeer?</div>
+          <div class="msg-timing">3 tot 4 dagen na bericht 3</div>
+        </div>
+        <div class="seq-msg">
+          <div class="msg-label">Bericht 5 · Warme afsluiting</div>
+          <div class="msg-body">Hoi Peter, ik laat het hierbij.
+
+Als je ooit nieuwsgierig bent naar ervaringsgericht werken, dan weet je me te vinden.
+
+Succes met Zoetermeer.</div>
+          <div class="msg-timing">5 tot 7 dagen na bericht 4</div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 8. BERTIL NOORTMAN - WARM 7/10 SAME ORG FLAG -->
+  <div class="pcard warm">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Bertil Noortman</div>
+        <div class="rl">Teamleider Schuldhulpverlening · Gemeente Utrecht</div>
+      </div>
+      <span class="tagi t-warm">warm</span>
+    </div>
+    <div class="meta-row">
+      <span class="fit-score fit-mid">Fit 7/10</span>
+      <span class="meta-chip">Gemeente Utrecht</span>
+      <span class="meta-chip">440 connecties</span>
+    </div>
+    <div class="flag-banner">Zelfde organisatie als Ellen Radstake (prospect 5). Benader niet beiden tegelijk. Kies er een.</div>
+    <div class="signal"><strong>Signaal:</strong> Gemeente Utrecht, zelfde als Ellen Radstake. Als Ellen niet reageert, is Bertil een logische tweede optie binnen dezelfde gemeente. Niet gelijktijdig benaderen.</div>
+    <div class="dm-label">Verbindingsverzoek · max 300 tekens (reserveer voor na Ellen)</div>
+    <div class="dm">Hoi Bertil, Utrecht heeft een van de actievere schuldhulpverleningsteams van Nederland. Ik werk aan ervaringsgerichte methodes in het sociaal domein en ben benieuwd hoe dat bij jullie team wordt opgepakt. Leuk om te connecten.</div>
+    <a class="li-link" href="https://nl.linkedin.com/in/bertilnoortman" target="_blank">Profiel bekijken op LinkedIn</a>
+  </div>
+
+  <!-- 9. MARIELLE VAN DER LAND - FLAG 5/10 -->
+  <div class="pcard flag">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Marielle van der Land</div>
+        <div class="rl">Maatwerker Schuldstabilisatie (voormalig Teamleider SHV)</div>
+      </div>
+      <span class="tagi t-flag">check rol</span>
+    </div>
+    <div class="meta-row">
+      <span class="fit-score fit-low">Fit 5/10</span>
+      <span class="meta-chip">Voormalig beslisser</span>
+    </div>
+    <div class="flag-banner">Huidige rol is Maatwerker, geen Teamleider meer. Minder beslissingsbevoegdheid. Benader alleen als uitvoerende stem, niet als licentie-beslisser.</div>
+    <div class="signal"><strong>Signaal:</strong> Brede ervaring (teamleider, projectleider armoedepreventie, schuldstabilisatie) maar huidige rol heeft minder beslissingsruimte. Wil je een ingang als intern ambassadeur, dan is Marielle interessant.</div>
+    <a class="li-link" href="https://nl.linkedin.com/in/marielle-van-der-land" target="_blank">Profiel bekijken op LinkedIn</a>
+  </div>
+
+  <!-- 10. ANNELIES STAM - FLAG 5/10 -->
+  <div class="pcard flag">
+    <div class="ph">
+      <div class="ph-info">
+        <div class="nm">Annelies Stam</div>
+        <div class="rl">Senior Schuldhulpverlening · Gemeente Utrecht (voormalig Teamleider)</div>
+      </div>
+      <span class="tagi t-flag">check rol</span>
+    </div>
+    <div class="meta-row">
+      <span class="fit-score fit-low">Fit 5/10</span>
+      <span class="meta-chip">Rol gewijzigd jan 2026</span>
+      <span class="meta-chip">Gemeente Utrecht</span>
+    </div>
+    <div class="flag-banner">Teamleidersrol beëindigd januari 2026. Nu Senior SHV. Derde persoon bij Gemeente Utrecht na Ellen en Bertil. Niet prioriteren.</div>
+    <div class="signal"><strong>Signaal:</strong> Heeft de ervaring maar niet meer de beslissingspositie. Derde contact bij dezelfde gemeente (Utrecht). Lage prioriteit deze week.</div>
+    <a class="li-link" href="https://nl.linkedin.com/in/annelies-haberkamp-stam-021b3124/nl" target="_blank">Profiel bekijken op LinkedIn</a>
+  </div>
+
+  <!-- CLOSING NOTE -->
+  <div class="note">
+    Open je hoogste-signaal prospect als eerste: <b>Erkan Bouma.</b> "Passie voor coaching en verandering" in de schuldhulpverlening is zeldzaam. Dat is een gesprek dat al halverwege begint. Stuur daarna Susan van Gorkom en Vincent van Vliet. Alle berichten hier zijn concepten, jij beslist wanneer je ze verstuurt.
+  </div>
+
+  <footer>The brain thinks. The team works. You approve. · <b>Gebouwd door Daniel Paul · Purely Personal</b></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  window.addEventListener('load', function(){
+    if(!window.gsap) return;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.ohead', {y:26, opacity:0, scale:.98, duration:.7, ease:'power3.out'});
+    gsap.from('.ohead h1', {y:14, opacity:0, duration:.7, delay:.12, ease:'power3.out'});
+    gsap.from('.stat,.pcard,.note', {
+      y:20, opacity:0, duration:.55, stagger:.06, ease:'power2.out',
+      scrollTrigger:{trigger:'.doc', start:'top 85%'}
+    });
+    gsap.utils.toArray('.count').forEach(function(el){
+      var to = +el.dataset.to, o = {v:0};
+      gsap.to(o, {v:to, duration:1.4, ease:'power2.out',
+        scrollTrigger:{trigger:el, start:'top 92%'},
+        onUpdate: function(){ el.textContent = Math.round(o.v); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

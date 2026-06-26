@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 26 Juni 2026 · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#b102a6; --primary-light:#d040cb;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF; --off-white:#F8F7F5;
+    --gray:#E4E3E0; --gray-text:#5b5b62; --gray-light:#F2F1EE;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 14%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--off-white);background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 30%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);margin-bottom:12px;}
+  .lead{font-size:16px;line-height:1.6;}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px;border-bottom:1px solid var(--gray-light);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--gray-text);font-size:13px;width:74px;flex-shrink:0;font-weight:600;}
+  .row .label{flex:1;}
+  .row .sublabel{font-size:12px;color:var(--gray-text);display:block;margin-top:1px;}
+  .flag{display:flex;align-items:flex-start;gap:8px;padding:9px 0;font-size:14px;border-bottom:1px solid var(--gray-light);}
+  .flag:last-child{border-bottom:none;}
+  .flag-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+  .flag-body{flex:1;}
+  .flag-body strong{display:block;font-weight:600;}
+  .flag-body span{font-size:12px;color:var(--gray-text);}
+  .tagi{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:#fdecec;color:var(--bad);}
+  .t-amb{background:#fdf1de;color:var(--warn);}
+  .t-grey{background:var(--gray-light);color:var(--gray-text);}
+  .t-grn{background:#e7f6ee;color:var(--good);}
+  .t-purple{background:#f5e8ff;color:#7c3aed;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--gray-text);font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
+  .stat .n{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:6px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .hint{font-size:12px;color:var(--gray-text);margin-top:6px;font-style:italic;line-height:1.5;}
+  .note{background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb,var(--primary) 26%, var(--ink)) 100%);color:#fff;border-radius:var(--r-md);padding:20px 24px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.16);line-height:1.7;}
+  .note b{color:var(--primary-light);}
+  .overdue-badge{display:inline-block;font-size:11px;font-weight:700;background:#fdecec;color:var(--bad);padding:2px 8px;border-radius:var(--pill);margin-left:8px;}
+  .zoom-badge{display:inline-block;font-size:11px;font-weight:700;background:#e6f0fc;color:#1E6FE0;padding:2px 8px;border-radius:var(--pill);margin-left:8px;}
+  .bootcamp-card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid #7c3aed;}
+  .bootcamp-card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7c3aed;margin-bottom:12px;}
+  .empty-hint{font-size:13px;color:var(--gray-text);font-style:italic;padding:6px 0;}
+
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-text);font-size:13px;}
+  footer b{color:var(--ink);}
+
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="standard">
+  <div class="doc">
+
+    <!-- HEADER -->
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Goedemorgen, Naima</h1>
+      <div class="d">Vrijdag, 26 Juni 2026 · 1 afspraak, 5 inbox-items, 1 openstaande kwestie</div>
+    </div>
+
+    <!-- TODAY IN ONE LINE -->
+    <div class="card">
+      <h4>Vandaag, in een zin</h4>
+      <div class="lead">Je bootcamp loopt van 10:00 tot 15:00 dus de ochtend is kort. Regel voor 10:00 de Vebego factuurkwestie die al 3 weken open staat, anders loopt die nog verder weg.</div>
+    </div>
+
+    <!-- CALENDAR + INBOX -->
+    <div class="grid2">
+
+      <div class="card">
+        <h4>Agenda vandaag</h4>
+        <div class="row">
+          <span class="when">04:00</span>
+          <span class="label">Start van de dag</span>
+          <span class="tagi t-grey">routine</span>
+        </div>
+        <div class="row">
+          <span class="when">08:00</span>
+          <span class="label">CF</span>
+          <span class="tagi t-grey">blok</span>
+        </div>
+        <div class="row">
+          <span class="when">10:00</span>
+          <div class="label">
+            10x with AI Bootcamp
+            <span class="sublabel">Session 3 · Ops + Finance + CEO Brain · tot 15:00 <span class="zoom-badge">Zoom</span></span>
+          </div>
+          <span class="tagi t-purple">5 uur</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Inbox · 5 items</h4>
+        <div class="flag">
+          <span class="flag-icon">📄</span>
+          <div class="flag-body">
+            <strong>Gerard · Financialz</strong>
+            <span>Credit + factuur Q1+Q2 ontvangen. Kantoor nog tot eind juli beschikbaar.</span>
+          </div>
+          <span class="tagi t-amb">review</span>
+        </div>
+        <div class="flag">
+          <span class="flag-icon">⚠️</span>
+          <div class="flag-body">
+            <strong>Vebego · Marlies</strong>
+            <span>KvK-uittreksel gevraagd voor factuur F00073/74. Al 3 weken open.</span>
+          </div>
+          <span class="tagi t-red">actie</span>
+        </div>
+        <div class="flag">
+          <span class="flag-icon">📰</span>
+          <div class="flag-body">
+            <strong>Vera · Magazine Vriendin</strong>
+            <span>Uitnodiging om mee te doen aan artikel. Nog geen definitief antwoord.</span>
+          </div>
+          <span class="tagi t-amb">beslissen</span>
+        </div>
+        <div class="flag">
+          <span class="flag-icon">📦</span>
+          <div class="flag-body">
+            <strong>Mathilda · Trello</strong>
+            <span>Trello-kaarten aangemaakt voor branding, e-mailmarketing en meer.</span>
+          </div>
+          <span class="tagi t-grey">fyi</span>
+        </div>
+        <div class="flag">
+          <span class="flag-icon">✉️</span>
+          <div class="flag-body">
+            <strong>Enormail</strong>
+            <span>Account opgezegd, geldig tot 21-08-2026.</span>
+          </div>
+          <span class="tagi t-grey">archief</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- OVERDUE + METRIC -->
+    <div class="grid2">
+
+      <div class="card">
+        <h4>Openstaand <span class="overdue-badge">3 weken</span></h4>
+        <div class="flag">
+          <span class="flag-icon">🏢</span>
+          <div class="flag-body">
+            <strong>Vebego · Factuur F00073 en F00074</strong>
+            <span>Marlies (Vebego Cleaning) vroeg op 5 juni om een KvK-uittreksel voor registratie als leverancier. Nog geen reactie gestuurd. Stuur het uittreksel vandaag zodat de facturen betaald kunnen worden.</span>
+          </div>
+          <span class="tagi t-red">actie</span>
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="l">Sleutelcijfer</div>
+        <div class="n">--</div>
+        <div class="hint">Stel een metric in om bij te houden, zoals licentiegesprekken geboekt, DMs gestuurd of trainingen bevestigd. Dat ene getal vertelt je hoe de week loopt.</div>
+      </div>
+
+    </div>
+
+    <!-- BOOTCAMP BLOCK -->
+    <div class="bootcamp-card">
+      <h4>Vandaag · 10x with AI Bootcamp · Session 3</h4>
+      <div class="row">
+        <span class="when">Thema</span>
+        <span class="label">Ops + Finance + CEO Brain · Systemen bouwen die je als CEO laten denken en opereren</span>
+      </div>
+      <div class="row">
+        <span class="when">Tijd</span>
+        <span class="label">10:00 tot 15:00 Amsterdam (5 uur)</span>
+      </div>
+      <div class="row">
+        <span class="when">Zoom</span>
+        <span class="label" style="font-size:13px;color:#5b5b62;">Gebruik dezelfde link als de pre-bootcamp sessies · bevestiging in je inbox</span>
+      </div>
+      <div class="row">
+        <span class="when">Content</span>
+        <span class="label">Geen post gepland via Notion. Overweeg vandaag een post vanuit de bootcamp.</span>
+        <span class="tagi t-grey">optioneel</span>
+      </div>
+    </div>
+
+    <!-- CLOSING NOTE -->
+    <div class="note">
+      Een ding dat vandaag het meeste oplevert: <b>stuur Marlies bij Vebego het KvK-uittreksel voor 10:00.</b> Die facturen staan al 3 weken te wachten. Daarna zit je 5 uur in de bootcamp over precies de systemen die je nu aan het bouwen bent. Gebruik de pauzes om Gerard te bevestigen dat de kantoorruimte tot eind juli goed is.
+    </div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>Gebouwd door Daniel Paul · Purely Personal</b></footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.addEventListener('load',function(){
+      if(!window.gsap)return; gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+      gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+      gsap.from('.card,.bootcamp-card,.stat,.note',{y:20,opacity:0,duration:.55,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+    });
+  </script>
+</body>
+</html>
